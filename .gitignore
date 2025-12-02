@@ -1,0 +1,42 @@
+# Dependencies
+node_modules
+/target
+
+# Build outputs
+/dist
+*.exe
+*.dmg
+*.app
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/*
+!.vscode/extensions.json
+.idea
+*.swp
+*.swo
+*~
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Rust
+Cargo.lock
+
+# Tauri
+src-tauri/target
+
+# Temporary
+*.tmp
+*.temp

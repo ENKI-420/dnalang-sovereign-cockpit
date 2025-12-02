@@ -1,0 +1,43 @@
+[package]
+name = "dnalang-cockpit"
+version = "1.0.0"
+description = "DNA::}{::Lang Sovereign Cockpit"
+authors = ["ENKI-420"]
+license = "Apache-2.0"
+repository = "https://github.com/ENKI-420/dnalang-sovereign-cockpit"
+edition = "2021"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[build-dependencies]
+tauri-build = { version = "1.5", features = [] }
+
+[dependencies]
+tauri = { version = "1.5", features = ["shell-open", "fs-all", "process-command-api", "websocket", "window-all"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tokio = { version = "1", features = ["full"] }
+anyhow = "1.0"
+thiserror = "1.0"
+tracing = "0.1"
+tracing-subscriber = "0.3"
+
+# DNA-Lang bridge
+reqwest = { version = "0.11", features = ["json"] }
+tungstenite = "0.21"
+
+# File system
+walkdir = "2"
+notify = "6"
+
+[features]
+# This feature is used for production builds or when `devPath` points to the filesystem
+# DO NOT REMOVE!!
+custom-protocol = ["tauri/custom-protocol"]
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true

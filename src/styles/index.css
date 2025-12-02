@@ -1,0 +1,123 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1a1a1a;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2a2a2a;
+}
+
+/* Monaco editor overrides */
+.monaco-editor {
+  background-color: #0a0a0a !important;
+}
+
+.monaco-editor .margin {
+  background-color: #050505 !important;
+}
+
+/* DNA-Lang syntax highlighting colors */
+.dna-keyword {
+  color: #00ffff;
+}
+
+.dna-type {
+  color: #8844ff;
+}
+
+.dna-function {
+  color: #00ff88;
+}
+
+.dna-operator {
+  color: #ff8800;
+}
+
+.dna-comment {
+  color: #555;
+  font-style: italic;
+}
+
+/* Panel component styles */
+.dna-panel {
+  @apply bg-dna-panel border border-dna-border rounded-sm overflow-hidden;
+}
+
+.dna-panel-header {
+  @apply bg-dna-bg border-b border-dna-border px-3 py-2 text-xs font-tech text-dna-accent tracking-wider;
+}
+
+.dna-panel-content {
+  @apply p-3 overflow-auto;
+}
+
+/* Button styles */
+.dna-btn {
+  @apply px-3 py-1 rounded text-xs font-mono transition-colors;
+}
+
+.dna-btn-primary {
+  @apply dna-btn bg-dna-accent text-black hover:bg-opacity-80;
+}
+
+.dna-btn-secondary {
+  @apply dna-btn bg-dna-border text-slate-300 hover:bg-opacity-80;
+}
+
+.dna-btn-danger {
+  @apply dna-btn bg-dna-gamma text-white hover:bg-opacity-80;
+}
+
+/* Code block */
+.dna-code {
+  @apply font-mono text-xs bg-dna-bg p-2 rounded border border-dna-border;
+}
+
+/* Metric display */
+.dna-metric {
+  @apply flex items-center justify-between text-xs font-mono;
+}
+
+.dna-metric-label {
+  @apply text-slate-500;
+}
+
+.dna-metric-value {
+  @apply text-dna-accent font-bold;
+}
+
+/* Loading spinner */
+.dna-spinner {
+  @apply inline-block w-4 h-4 border-2 border-dna-accent border-t-transparent rounded-full animate-spin;
+}
+
+/* CRT flicker effect */
+.crt-flicker {
+  animation: flicker 0.15s infinite;
+}
+
+@keyframes flicker {
+  0% {
+    opacity: 0.97;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.98;
+  }
+}
